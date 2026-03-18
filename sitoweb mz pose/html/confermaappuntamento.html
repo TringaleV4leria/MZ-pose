@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CONFERMA RICHIESTA | MZ POSE</title>
+    <style>
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            background-color: #ffffff;
+            color: #000000;
+            margin: 0;
+            line-height: 1.6;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* HEADER A 3 COLONNE UNIFORMATO */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            position: fixed;
+            width: 90%; 
+            top: 0;
+            left: 0;
+            right: 0;
+            margin: 0 auto;
+            z-index: 1000;
+            background: rgba(255,255,255,0.98);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .logo-container img { height: 35px; width: auto; display: block; }
+        nav ul { list-style: none; display: flex; gap: 30px; margin: 0; padding: 0; align-items: center; }
+        nav a { text-decoration: none; color: #000; font-size: 11px; font-weight: 700; transition: opacity 0.3s; }
+        nav a:hover { opacity: 0.5; }
+
+        /* Dropdown */
+        .dropdown { position: relative; }
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: #fff;
+            border: 1px solid #eee;
+            padding: 15px;
+            min-width: 220px;
+            list-style: none;
+            text-align: left;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        .dropdown:hover .dropdown-menu { display: block; }
+        .dropdown-menu a { font-weight: 400; color: #666; text-transform: none; font-size: 10px; display: block; padding: 5px 0; }
+
+        .header-icons { display: flex; align-items: center; border-left: 1px solid #eee; padding-left: 25px; }
+        .status-label { font-size: 9px; font-weight: 700; color: #000; letter-spacing: 1px; }
+
+        /* CONFIRMATION CONTENT */
+        .success-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 150px 5% 100px;
+        }
+
+        .check-mark {
+            font-size: 50px;
+            margin-bottom: 20px;
+            font-weight: 100;
+            color: #000;
+        }
+
+        h1 {
+            font-size: 24px;
+            font-weight: 200;
+            letter-spacing: 7px;
+            margin-bottom: 15px;
+        }
+
+        .status-msg {
+            font-size: 11px;
+            color: #888;
+            margin-bottom: 60px;
+            max-width: 500px;
+            text-transform: none;
+        }
+
+        .details-box {
+            width: 100%;
+            max-width: 800px;
+            border-top: 1px solid #eee;
+            padding-top: 50px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            text-align: left;
+        }
+
+        .detail-item h3 {
+            font-size: 10px;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #000;
+            padding-bottom: 5px;
+        }
+
+        .detail-item p {
+            font-size: 10px;
+            color: #555;
+            text-transform: none;
+            line-height: 2;
+            margin: 0;
+        }
+
+        .btn-return {
+            margin-top: 80px;
+            padding: 18px 50px;
+            border: 1px solid #000;
+            color: #000;
+            text-decoration: none;
+            font-size: 10px;
+            letter-spacing: 2px;
+            transition: 0.3s;
+        }
+
+        .btn-return:hover {
+            background: #000;
+            color: #fff;
+        }
+
+        footer {
+            padding: 40px 5%;
+            text-align: center;
+            font-size: 9px;
+            color: #aaa;
+            border-top: 1px solid #f2f2f2;
+        }
+
+        @media (max-width: 768px) {
+            .details-box { grid-template-columns: 1fr; gap: 40px; }
+            header { padding: 10px 5%; }
+            nav { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <a href="index.html" class="logo-container">
+        <img src="../img/marchio nero-sfondo bianco.jpeg" alt="MZ POSE">
+    </a>
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="catalogo.html">Collezioni</a></li>
+            <li><a href="shop.html">Shop Online</a></li>
+            <li class="dropdown">
+                <a href="servizi.html">Servizi ▾</a>
+                <ul class="dropdown-menu">
+                    <li><a href="richiedisopralluogo.html">Richiedi Sopralluogo</a></li>
+                    <li><a href="richiedipreventivo.html">Pianifica Preventivo</a></li>
+                </ul>
+            </li>
+            <li><a href="storia.html">Identità</a></li>
+        </ul>
+    </nav>
+    <div class="header-icons">
+        <span class="status-label">RICHIESTA RICEVUTA</span>
+    </div>
+</header>
+
+<main class="success-container">
+    <div class="check-mark">✓</div>
+    <h1>ANALISI IN ELABORAZIONE</h1>
+    <p class="status-msg">La tua richiesta tecnica è stata correttamente acquisita. Il nostro ufficio pianificazione sta valutando le specifiche del tuo progetto.</p>
+
+    <div class="details-box">
+        <div class="detail-item">
+            <h3>PROSSIMO STEP</h3>
+            <p>Matteo Zanardi analizzerà personalmente i dati o le planimetrie fornite. Riceverai un contatto diretto (SMS o chiamata) entro 48 ore per confermare la data del sopralluogo o i dettagli della quotazione.</p>
+        </div>
+        <div class="detail-item">
+            <h3>PREPARAZIONE CANTIERE</h3>
+            <p>In caso di sopralluogo, ti preghiamo di assicurarti che le aree interessate siano sgombre da materiali ingombranti per permettere una misurazione laser precisa dei fondi e delle quote.</p>
+        </div>
+    </div>
+
+    <a href="index.html" class="btn-return">TORNA ALLA HOME</a>
+</main>
+
+<footer>
+    MZ POSE — MATTEO ZANARDI | ECCELLENZA E RIGORE TECNICO | 2026
+</footer>
+
+</body>
+</html>

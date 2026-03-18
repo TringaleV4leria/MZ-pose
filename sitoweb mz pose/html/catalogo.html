@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COLLEZIONI | MZ POSE</title>
+    <style>
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            background-color: #ffffff;
+            color: #000000;
+            margin: 0;
+            line-height: 1.6;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        /* HEADER A 3 COLONNE UNIFORMATO */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            position: fixed;
+            width: 90%; 
+            top: 0;
+            left: 0;
+            right: 0;
+            margin: 0 auto;
+            z-index: 1000;
+            background: rgba(255,255,255,0.98);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .logo-container img { height: 35px; width: auto; display: block; }
+
+        nav ul { list-style: none; display: flex; gap: 30px; margin: 0; padding: 0; align-items: center; }
+        nav a { text-decoration: none; color: #000; font-size: 11px; font-weight: 700; transition: opacity 0.3s; }
+        nav a:hover { opacity: 0.5; }
+
+        /* Dropdown Servizi */
+        .dropdown { position: relative; }
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: #fff;
+            border: 1px solid #eee;
+            padding: 15px;
+            min-width: 220px;
+            list-style: none;
+            text-align: left;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        .dropdown:hover .dropdown-menu { display: block; }
+        .dropdown-menu a { font-weight: 400; color: #666; text-transform: none; font-size: 10px; display: block; padding: 5px 0; }
+
+        .header-icons { display: flex; align-items: center; border-left: 1px solid #eee; padding-left: 25px; }
+        .cart-link { text-decoration: none; color: #000; font-size: 11px; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+
+        /* FILTRI CATEGORIE (COLLEGATI) */
+        .filter-nav {
+            margin-top: 100px;
+            padding: 40px 5% 20px;
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            border-bottom: 1px solid #f2f2f2;
+        }
+
+        .filter-nav a { text-decoration: none; color: #bbb; font-size: 12px; font-weight: 700; transition: color 0.3s; }
+        .filter-nav a:hover, .filter-nav a.active { color: #000; border-bottom: 1px solid #000; padding-bottom: 5px; }
+
+        /* GRID PRODOTTI */
+        .catalog-container {
+            padding: 60px 5% 100px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 60px 30px;
+        }
+
+        .product-card { text-decoration: none; color: #000; display: block; }
+        .product-image { width: 100%; aspect-ratio: 1; background: #f9f9f9; overflow: hidden; margin-bottom: 20px; }
+        .product-image img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(100%); transition: transform 0.8s, filter 0.8s; }
+        .product-card:hover img { transform: scale(1.05); filter: grayscale(0%); }
+
+        .product-info { display: flex; justify-content: space-between; border-bottom: 1px solid #eee; padding-bottom: 10px; }
+        .product-name { font-size: 11px; font-weight: 700; }
+        .product-price { font-size: 10px; color: #666; }
+
+        footer { padding: 60px 5%; text-align: center; font-size: 9px; color: #888; border-top: 1px solid #f2f2f2; }
+
+        @media (max-width: 900px) {
+            nav { display: none; }
+            .filter-nav { gap: 20px; flex-wrap: wrap; }
+            .catalog-container { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <a href="index.html" class="logo-container">
+        <img src="../img/marchio nero-sfondo bianco.jpeg" alt="MZ POSE">
+    </a>
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="catalogo.html" style="text-decoration: underline;">Collezioni</a></li>
+            <li><a href="shop.html">Shop Online</a></li>
+            <li class="dropdown">
+                <a href="#">Servizi ▾</a>
+                <ul class="dropdown-menu">
+                    <li><a href="richiedisopralluogo.html">Richiedi Sopralluogo</a></li>
+                    <li><a href="richiedipreventivo.html">Pianifica Preventivo</a></li>
+                </ul>
+            </li>
+            <li><a href="storia.html">Identità</a></li>
+        </ul>
+    </nav>
+    <div class="header-icons">
+        <a href="carrello.html" class="cart-link"><span>🛒</span> CARRELLO (0)</a>
+    </div>
+</header>
+
+<nav class="filter-nav">
+    <a href="catalogo.html" class="active">Tutti i Materiali</a>
+    <a href="gresporcellanato.html">Gres Porcellanato</a>
+    <a href="marmi.html">Marmi Pregiati</a>
+    <a href="pietre.html">Pietre Naturali</a>
+    <a href="legni-ceramici.html">Legni Ceramici</a>
+</nav>
+
+<main class="catalog-container">
+    <a href="acquisto.html" class="product-card">
+        <div class="product-image">
+            <img src="https://images.unsplash.com/photo-1616486029423-aaa4789e8c9a?auto=format&fit=crop&w=800&q=80" alt="Marmo Statuario">
+        </div>
+        <div class="product-info">
+            <span class="product-name">Statuario Supremo</span>
+            <span class="product-price">€ 145.00 / MQ</span>
+        </div>
+    </a>
+
+    <a href="acquisto.html" class="product-card">
+        <div class="product-image">
+            <img src="https://images.unsplash.com/photo-1516455590571-18256e5bb9ff?auto=format&fit=crop&w=800&q=80" alt="Travertino">
+        </div>
+        <div class="product-info">
+            <span class="product-name">Travertino Navona</span>
+            <span class="product-price">€ 92.00 / MQ</span>
+        </div>
+    </a>
+
+    <a href="acquisto.html" class="product-card">
+        <div class="product-image">
+            <img src="https://images.unsplash.com/photo-1523413555809-0fb1d4da238d?auto=format&fit=crop&w=800&q=80" alt="Gres Cemento">
+        </div>
+        <div class="product-info">
+            <span class="product-name">Industrial Concrete</span>
+            <span class="product-price">€ 42.00 / MQ</span>
+        </div>
+    </a>
+</main>
+
+<footer>
+    <p>MZ POSE — MATTEO ZANARDI | ECCELLENZA NELLA MATERIA | 2026</p>
+</footer>
+
+</body>
+</html>

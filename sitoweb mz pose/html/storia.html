@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IDENTITÀ | MZ POSE</title>
+    <style>
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            background-color: #ffffff;
+            color: #000000;
+            margin: 0;
+            line-height: 1.6;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        /* HEADER ORIZZONTALE - LAYOUT A 3 COLONNE UNIFORMATO */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            position: fixed;
+            width: 90%; 
+            top: 0;
+            left: 0;
+            right: 0;
+            margin: 0 auto;
+            z-index: 1000;
+            background: rgba(255,255,255,0.98);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .logo-container img {
+            height: 35px;
+            width: auto;
+            display: block;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+            margin: 0;
+            padding: 0;
+            align-items: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #000;
+            font-size: 11px;
+            font-weight: 700;
+            transition: opacity 0.3s;
+        }
+
+        nav a:hover { opacity: 0.5; }
+
+        /* Dropdown Servizi */
+        .dropdown { position: relative; }
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: #fff;
+            border: 1px solid #eee;
+            padding: 15px;
+            min-width: 220px;
+            list-style: none;
+            text-align: left;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        .dropdown:hover .dropdown-menu { display: block; }
+        .dropdown-menu a { 
+            font-weight: 400; 
+            color: #666; 
+            text-transform: none; 
+            font-size: 10px; 
+            display: block;
+            padding: 5px 0;
+        }
+
+        .header-icons {
+            display: flex;
+            align-items: center;
+            border-left: 1px solid #eee;
+            padding-left: 25px;
+        }
+
+        .cart-link {
+            text-decoration: none;
+            color: #000;
+            font-size: 11px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* STORY LAYOUT */
+        .story-hero {
+            margin-top: 120px;
+            padding: 60px 5%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: flex-start;
+        }
+
+        .story-visual img {
+            width: 100%;
+            filter: grayscale(100%);
+            transition: filter 1s ease;
+        }
+
+        .story-visual img:hover { filter: grayscale(0%); }
+
+        .story-text h1 {
+            font-size: 32px;
+            font-weight: 200;
+            line-height: 1.1;
+            margin-bottom: 40px;
+            letter-spacing: 4px;
+        }
+
+        .story-text p {
+            font-size: 13px;
+            line-height: 2.2;
+            text-transform: none;
+            color: #333;
+            text-align: justify;
+            margin-bottom: 25px;
+        }
+
+        .manifesto {
+            background-color: #000;
+            color: #fff;
+            padding: 100px 5%;
+            text-align: center;
+            margin: 80px 0;
+        }
+
+        .manifesto h2 {
+            font-size: 18px;
+            font-weight: 200;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.8;
+            letter-spacing: 3px;
+        }
+
+        footer {
+            padding: 60px 5%;
+            text-align: center;
+            font-size: 9px;
+            color: #888;
+            border-top: 1px solid #f2f2f2;
+        }
+
+        @media (max-width: 768px) {
+            header { padding: 10px 5%; }
+            nav { display: none; }
+            .story-hero { grid-template-columns: 1fr; gap: 40px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <a href="index.html" class="logo-container">
+        <img src="../img/marchio nero-sfondo bianco.jpeg" alt="MZ POSE">
+    </a>
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="catalogo.html">Collezioni</a></li>
+            <li><a href="shop.html">Shop Online</a></li>
+            <li class="dropdown">
+                <a href="#">Servizi ▾</a>
+                <ul class="dropdown-menu">
+                    <li><a href="richiedisopralluogo.html">Richiedi Sopralluogo</a></li>
+                    <li><a href="richiedipreventivo.html">Pianifica Preventivo</a></li>
+                </ul>
+            </li>
+            <li><a href="storia.html" style="text-decoration: underline;">Identità</a></li>
+        </ul>
+    </nav>
+    <div class="header-icons">
+        <a href="carrello.html" class="cart-link">
+            <span>🛒</span> CARRELLO (0)
+        </a>
+    </div>
+</header>
+
+<main>
+    <section class="story-hero">
+        <div class="story-visual">
+            <img src="../img/matteozanardi.jpeg" alt="Matteo Zanardi">
+        </div>
+        
+        <div class="story-text">
+            <h1>MATTEO ZANARDI:<br>L'ARCHITETTURA DELLA POSA</h1>
+            <p>
+                MZ POSE nasce dalla visione di Matteo Zanardi di elevare la posa tecnica a disciplina artistica. Ogni millimetro di fuga e ogni accostamento materico sono studiati con rigore per garantire superfici che non urlano, ma sussurrano eleganza. La nostra filosofia si fonda su tre pilastri fondamentali: la precisione millimetrica nelle prese, la comprensione profonda dei materiali e l'attenzione ossessiva ai dettagli costruttivi. Crediamo che il valore di una superficie risieda nella sua invisibilità—quando la posa è perfetta, l'occhio non percepisce difetti, ma solo armonia. Questo approccio richiede esperienza decennale, selezione meticolosa dei materiali e una dedizione costante alla qualità. MZ POSE rappresenta l'eccellenza italiana nel mestiere, dove tradizione artigianale e innovazione tecnica convivono per creare spazi senza tempo.
+            </p>
+            <p>
+                Collaboriamo con i principali studi di architettura per trasformare grandi lastre ceramiche e marmi rari in spazi che sfidano il tempo. La nostra maestria risiede nell'invisibile: dove l'occhio non vede interruzioni, lì risiede la perfezione MZ POSE.
+            </p>
+        </div>
+    </section>
+
+    <section class="manifesto">
+        <h2>"LA PERFEZIONE NON È UN DETTAGLIO, MA IL DETTAGLIO FA LA PERFEZIONE. TRASFORMIAMO LA TERRA IN SPAZIO ABITATIVO."</h2>
+    </section>
+</main>
+
+<footer>
+    <p>MZ POSE — MATTEO ZANARDI | TRADIZIONE E AVANGUARDIA | 2026</p>
+</footer>
+
+</body>
+</html>

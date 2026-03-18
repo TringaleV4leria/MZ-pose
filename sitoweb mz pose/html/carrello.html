@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IL TUO ORDINE | MZ POSE</title>
+    <style>
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            background-color: #ffffff;
+            color: #000000;
+            margin: 0;
+            line-height: 1.6;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        /* HEADER ORIZZONTALE A 3 COLONNE UNIFORMATO */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            position: fixed;
+            width: 90%; 
+            top: 0;
+            left: 0;
+            right: 0;
+            margin: 0 auto;
+            z-index: 1000;
+            background: rgba(255,255,255,0.98);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .logo-container img { height: 35px; width: auto; display: block; }
+        nav ul { list-style: none; display: flex; gap: 30px; margin: 0; padding: 0; align-items: center; }
+        nav a { text-decoration: none; color: #000; font-size: 11px; font-weight: 700; transition: opacity 0.3s; }
+        nav a:hover { opacity: 0.5; }
+
+        /* Dropdown Servizi */
+        .dropdown { position: relative; }
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: #fff;
+            border: 1px solid #eee;
+            padding: 15px;
+            min-width: 220px;
+            list-style: none;
+            text-align: left;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        .dropdown:hover .dropdown-menu { display: block; }
+        .dropdown-menu a { font-weight: 400; color: #666; text-transform: none; font-size: 10px; display: block; padding: 5px 0; }
+
+        .header-icons { display: flex; align-items: center; border-left: 1px solid #eee; padding-left: 25px; }
+        .cart-link { 
+            text-decoration: none; 
+            color: #fff; 
+            background: #000; 
+            font-size: 11px; 
+            font-weight: 700; 
+            padding: 8px 15px;
+            display: flex; 
+            align-items: center; 
+            gap: 10px; 
+        }
+
+        /* CARRELLO LAYOUT */
+        .cart-container {
+            margin-top: 120px;
+            padding: 60px 5% 100px;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cart-title {
+            font-size: 24px;
+            font-weight: 200;
+            margin-bottom: 50px;
+            letter-spacing: 5px;
+            border-bottom: 1px solid #000;
+            padding-bottom: 20px;
+        }
+
+        .cart-table { width: 100%; border-collapse: collapse; }
+        .cart-header { text-align: left; font-size: 9px; color: #888; border-bottom: 1px solid #eee; padding-bottom: 15px; }
+        .cart-item { border-bottom: 1px solid #eee; }
+        .cart-item td { padding: 30px 0; vertical-align: middle; }
+
+        .item-info { display: flex; align-items: center; gap: 25px; }
+        .item-info img { width: 100px; height: 100px; object-fit: cover; filter: grayscale(100%); }
+        .item-details span { display: block; font-size: 11px; font-weight: bold; margin-bottom: 5px; }
+        .item-details p { font-size: 9px; color: #888; margin: 0; text-transform: none; }
+
+        .item-quantity, .item-subtotal { font-size: 12px; font-weight: 500; }
+        .remove-btn { background: none; border: none; font-size: 18px; cursor: pointer; color: #ccc; transition: 0.3s; }
+        .remove-btn:hover { color: #000; }
+
+        /* RIEPILOGO */
+        .cart-summary { margin-top: 50px; display: flex; justify-content: flex-end; }
+        .summary-box { width: 350px; background: #f9f9f9; padding: 40px; }
+        .summary-row { display: flex; justify-content: space-between; margin-bottom: 20px; font-size: 11px; }
+        .summary-total { border-top: 1px solid #ddd; padding-top: 20px; font-weight: bold; font-size: 14px; }
+
+        .btn-checkout {
+            display: block;
+            width: 100%;
+            padding: 20px;
+            background: #000;
+            color: #fff;
+            text-decoration: none;
+            text-align: center;
+            font-size: 10px;
+            letter-spacing: 2px;
+            margin-top: 30px;
+            transition: 0.3s;
+        }
+        .btn-checkout:hover { background: #333; }
+
+        footer { padding: 40px 5%; text-align: center; font-size: 9px; color: #aaa; border-top: 1px solid #f2f2f2; }
+
+        @media (max-width: 768px) {
+            .cart-header { display: none; }
+            .cart-item td { display: block; padding: 15px 0; text-align: center; }
+            .item-info { flex-direction: column; }
+            .summary-box { width: 100%; }
+            header { padding: 10px 5%; }
+            nav { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <a href="index.html" class="logo-container">
+        <img src="../img/marchio nero-sfondo bianco.jpeg" alt="MZ POSE">
+    </a>
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="catalogo.html">Collezioni</a></li>
+            <li><a href="shop.html">Shop Online</a></li>
+            <li class="dropdown">
+                <a href="#">Servizi ▾</a>
+                <ul class="dropdown-menu">
+                    <li><a href="richiedisopralluogo.html">Richiedi Sopralluogo</a></li>
+                    <li><a href="richiedipreventivo.html">Pianifica Preventivo</a></li>
+                </ul>
+            </li>
+            <li><a href="storia.html">Identità</a></li>
+        </ul>
+    </nav>
+    <div class="header-icons">
+        <a href="carrello.html" class="cart-link">🛒 CARRELLO (1)</a>
+    </div>
+</header>
+
+<main class="cart-container">
+    <h1 class="cart-title">IL TUO ORDINE</h1>
+
+    <table class="cart-table">
+        <thead>
+            <tr class="cart-header">
+                <th style="width: 50%;">DESCRIZIONE MATERIALE</th>
+                <th>METRI QUADRI</th>
+                <th>SUBTOTALE</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr class="cart-item">
+                <td class="item-info">
+                    <img src="https://images.unsplash.com/photo-1616486029423-aaa4789e8c9a?auto=format&fit=crop&w=300" alt="Prodotto">
+                    <div class="item-details">
+                        <span>STATUARIO SUPREMO</span>
+                        <p>Finitura Silk Lux - Selezione "A"</p>
+                        <p>€ 145.00 / MQ</p>
+                    </div>
+                </td>
+                <td class="item-quantity">10 MQ</td>
+                <td class="item-subtotal">€ 1.450,00</td>
+                <td><button class="remove-btn" title="Rimuovi">×</button></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="cart-summary">
+        <div class="summary-box">
+            <div class="summary-row">
+                <span>Imponibile</span>
+                <span>€ 1.188,52</span>
+            </div>
+            <div class="summary-row">
+                <span>IVA (22%)</span>
+                <span>€ 261,48</span>
+            </div>
+            <div class="summary-row summary-total">
+                <span>TOTALE ORDINE</span>
+                <span>€ 1.450,00</span>
+            </div>
+            <a href="pagamento.html" class="btn-checkout">PROCEDI AL PAGAMENTO</a>
+            <p style="font-size: 8px; color: #aaa; margin-top: 15px; text-transform: none; text-align: center; letter-spacing: 0.5px;">
+                Spedizione assicurata tracciabile su pallet dedicata.
+            </p>
+        </div>
+    </div>
+</main>
+
+<footer>
+    MZ POSE — MATTEO ZANARDI | LOGISTICA D'ECCELLENZA | 2026
+</footer>
+
+</body>
+</html>

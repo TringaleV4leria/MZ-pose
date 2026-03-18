@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MZ POSE | Matteo Zanardi - Eccellenza nella Posa</title>
+    <style>
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            background-color: #ffffff;
+            color: #000000;
+            margin: 0;
+            line-height: 1.6;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        /* HEADER ORIZZONTALE - LAYOUT A 3 COLONNE UNIFORMATO */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            position: fixed;
+            width: 90%; 
+            top: 0;
+            left: 0;
+            right: 0;
+            margin: 0 auto;
+            z-index: 1000;
+            background: rgba(255,255,255,0.98);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .logo-container img {
+            height: 35px;
+            width: auto;
+            display: block;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+            margin: 0;
+            padding: 0;
+            align-items: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #000;
+            font-size: 11px;
+            font-weight: 700;
+            transition: opacity 0.3s;
+        }
+
+        nav a:hover { opacity: 0.5; }
+
+        /* Dropdown Servizi */
+        .dropdown { position: relative; }
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: #fff;
+            border: 1px solid #eee;
+            padding: 15px;
+            min-width: 220px;
+            list-style: none;
+            text-align: left;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        .dropdown:hover .dropdown-menu { display: block; }
+        .dropdown-menu a { 
+            font-weight: 400; 
+            color: #666; 
+            text-transform: none; 
+            font-size: 10px; 
+            display: block;
+            padding: 5px 0;
+        }
+
+        .header-icons {
+            display: flex;
+            align-items: center;
+            border-left: 1px solid #eee;
+            padding-left: 25px;
+        }
+
+        .cart-link {
+            text-decoration: none;
+            color: #000;
+            font-size: 11px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2)), 
+                        url('https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-content h1 {
+            font-size: 42px;
+            font-weight: 200;
+            letter-spacing: 12px;
+            margin-bottom: 30px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 15px 40px;
+            border: 1px solid white;
+            color: white;
+            text-decoration: none;
+            font-size: 12px;
+            transition: all 0.4s;
+        }
+
+        .cta-button:hover {
+            background: white;
+            color: black;
+        }
+
+        /* GRID PREVIEW SECTION */
+        .preview-section {
+            padding: 100px 5%;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+        }
+
+        .grid-container {
+            text-decoration: none;
+            color: black;
+            display: block;
+        }
+
+        .grid-item {
+            overflow: hidden;
+            aspect-ratio: 16/9;
+            background: #f9f9f9;
+        }
+
+        .grid-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(100%);
+            transition: transform 0.8s, filter 0.8s;
+        }
+
+        .grid-container:hover img {
+            transform: scale(1.05);
+            filter: grayscale(0%);
+        }
+
+        .grid-label {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        footer {
+            padding: 60px 5%;
+            border-top: 1px solid #eee;
+            text-align: center;
+            font-size: 10px;
+            color: #888;
+        }
+
+        @media (max-width: 768px) {
+            .grid { grid-template-columns: 1fr; }
+            nav { display: none; }
+            .hero-content h1 { font-size: 24px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <a href="index.html" class="logo-container">
+        <img src="../img/marchio nero-sfondo bianco.jpeg" alt="MZ POSE">
+    </a>
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="catalogo.html">Collezioni</a></li>
+            <li><a href="shop.html">Shop Online</a></li>
+            <li class="dropdown">
+                <a href="#">Servizi ▾</a>
+                <ul class="dropdown-menu">
+                    <li><a href="richiedisopralluogo.html">Richiedi Sopralluogo</a></li>
+                    <li><a href="richiedipreventivo.html">Pianifica Preventivo</a></li>
+                </ul>
+            </li>
+            <li><a href="storia.html">Identità</a></li>
+        </ul>
+    </nav>
+    <div class="header-icons">
+        <a href="carrello.html" class="cart-link">
+            <span>🛒</span> CARRELLO (0)
+        </a>
+    </div>
+</header>
+
+<main>
+    <section class="hero">
+        <div class="hero-content">
+            <h1>L'ECCELLENZA NELLA POSA</h1>
+            <a href="catalogo.html" class="cta-button">Scopri le Collezioni</a>
+        </div>
+    </section>
+
+    <section class="preview-section">
+        <div class="grid">
+            <a href="marmi.html" class="grid-container">
+                <div class="grid-item">
+                    <img src="https://images.unsplash.com/photo-1616486029423-aaa4789e8c9a?auto=format&fit=crop&w=800&q=80" alt="Marmo Pregiato">
+                </div>
+                <div class="grid-label">
+                    <span>Marmi Pregiati</span>
+                    <span>Esplora →</span>
+                </div>
+            </a>
+            
+            <a href="gresporcellanato.html" class="grid-container">
+                <div class="grid-item">
+                    <img src="https://images.unsplash.com/photo-1523413555809-0fb1d4da238d?auto=format&fit=crop&w=800&q=80" alt="Gres Porcellanato">
+                </div>
+                <div class="grid-label">
+                    <span>Gres Porcellanato</span>
+                    <span>Esplora →</span>
+                </div>
+            </a>
+
+            <a href="legni-ceramici.html" class="grid-container">
+                <div class="grid-item">
+                    <img src="https://images.unsplash.com/photo-1516156008625-3a9d6067fab5?auto=format&fit=crop&w=800&q=80" alt="Legni Ceramici">
+                </div>
+                <div class="grid-label">
+                    <span>Legni Ceramici</span>
+                    <span>Esplora →</span>
+                </div>
+            </a>
+
+            <a href="shop.html" class="grid-container">
+                <div class="grid-item">
+                    <img src="https://images.unsplash.com/photo-1516455590571-18256e5bb9ff?auto=format&fit=crop&w=800&q=80" alt="Shop Online">
+                </div>
+                <div class="grid-label">
+                    <span>Shop Online</span>
+                    <span>Acquista ora →</span>
+                </div>
+            </a>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <p>MZ POSE — MATTEO ZANARDI | P.IVA 0123456789 | <a href="storia.html" style="color:#888; text-decoration:none;">CONTATTI</a></p>
+    <p style="margin-top: 10px;">© 2026 TUTTI I DIRITTI RISERVATI</p>
+</footer>
+
+</body>
+</html>

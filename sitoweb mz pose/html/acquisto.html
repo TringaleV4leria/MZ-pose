@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DETTAGLIO ACQUISTO | MZ POSE</title>
+    <style>
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            background-color: #ffffff;
+            color: #000000;
+            margin: 0;
+            line-height: 1.6;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        /* HEADER A 3 COLONNE UNIFORMATO */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            position: fixed;
+            width: 90%; 
+            top: 0;
+            left: 0;
+            right: 0;
+            margin: 0 auto;
+            z-index: 1000;
+            background: rgba(255,255,255,0.98);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .logo-container img { height: 35px; width: auto; display: block; }
+
+        nav ul { list-style: none; display: flex; gap: 30px; margin: 0; padding: 0; align-items: center; }
+        nav a { text-decoration: none; color: #000; font-size: 11px; font-weight: 700; transition: opacity 0.3s; }
+        nav a:hover { opacity: 0.5; }
+
+        /* Dropdown Servizi */
+        .dropdown { position: relative; }
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: #fff;
+            border: 1px solid #eee;
+            padding: 15px;
+            min-width: 220px;
+            list-style: none;
+            text-align: left;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        .dropdown:hover .dropdown-menu { display: block; }
+        .dropdown-menu a { font-weight: 400; color: #666; text-transform: none; font-size: 10px; display: block; padding: 5px 0; }
+
+        .header-icons { display: flex; align-items: center; border-left: 1px solid #eee; padding-left: 25px; }
+        .cart-link { text-decoration: none; color: #000; font-size: 11px; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+
+        /* LAYOUT PRODOTTO */
+        .product-container {
+            margin-top: 120px;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 80px;
+            padding: 40px 5% 100px;
+            max-width: 1400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .product-gallery img {
+            width: 100%;
+            filter: grayscale(100%);
+            transition: filter 0.8s ease;
+        }
+        .product-gallery img:hover { filter: grayscale(0%); }
+
+        .product-selection h1 {
+            font-size: 28px;
+            font-weight: 200;
+            margin-bottom: 15px;
+            letter-spacing: 6px;
+        }
+
+        .price-display {
+            font-size: 18px;
+            margin-bottom: 40px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 15px;
+        }
+
+        .config-group { margin-bottom: 30px; }
+        label { font-size: 9px; color: #888; font-weight: bold; margin-bottom: 10px; display: block; }
+        
+        input[type="number"] {
+            width: 100%;
+            padding: 15px 0;
+            border: none;
+            border-bottom: 1px solid #000;
+            font-size: 18px;
+            outline: none;
+            background: transparent;
+            font-family: inherit;
+        }
+
+        .total-box {
+            background: #f9f9f9;
+            padding: 30px;
+            margin: 40px 0;
+            font-size: 12px;
+            font-weight: bold;
+            border-left: 3px solid #000;
+        }
+
+        .btn-add {
+            width: 100%;
+            padding: 22px;
+            background: #000;
+            color: #fff;
+            border: none;
+            cursor: pointer;
+            font-size: 11px;
+            letter-spacing: 3px;
+            transition: background 0.3s;
+        }
+        .btn-add:hover { background: #333; }
+
+        .product-description {
+            margin-top: 50px;
+            font-size: 12px;
+            line-height: 2;
+            text-transform: none;
+            color: #555;
+            text-align: justify;
+            border-top: 1px solid #eee;
+            padding-top: 30px;
+        }
+
+        @media (max-width: 950px) {
+            .product-container { grid-template-columns: 1fr; gap: 40px; }
+            header { padding: 10px 5%; }
+            nav { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <a href="index.html" class="logo-container">
+        <img src="../img/marchio nero-sfondo bianco.jpeg" alt="MZ POSE">
+    </a>
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="catalogo.html">Collezioni</a></li>
+            <li><a href="shop.html">Shop Online</a></li>
+            <li class="dropdown">
+                <a href="servizi.html">Servizi ▾</a>
+                <ul class="dropdown-menu">
+                    <li><a href="richiedisopralluogo.html">Richiedi Sopralluogo</a></li>
+                    <li><a href="richiedipreventivo.html">Pianifica Preventivo</a></li>
+                </ul>
+            </li>
+            <li><a href="storia.html">Identità</a></li>
+        </ul>
+    </nav>
+    <div class="header-icons">
+        <a href="carrello.html" class="cart-link"><span>🛒</span> CARRELLO (0)</a>
+    </div>
+</header>
+
+<main class="product-container">
+    <div class="product-gallery">
+        <img src="https://images.unsplash.com/photo-1616486029423-aaa4789e8c9a?auto=format&fit=crop&w=1200" alt="Dettaglio Materiale">
+    </div>
+
+    <div class="product-selection">
+        <h1>STATUARIO SUPREMO</h1>
+        <div class="price-display">€ <span id="unit-price">145.00</span> / MQ</div>
+
+        <div class="config-group">
+            <label>QUANTITÀ DESIDERATA (METRI QUADRI)</label>
+            <input type="number" id="quantity" value="1" min="1" oninput="calculateTotal()">
+        </div>
+
+        <div class="total-box">
+            TOTALE ESTIMATO: € <span id="total-price">145.00</span>
+        </div>
+
+        <form action="carrello.html">
+            <button type="submit" class="btn-add">AGGIUNGI AL CARRELLO</button>
+        </form>
+
+        <div class="product-description">
+            SELEZIONE PREMIUM DI MARMO CARRARA DALLA VENATURA FLUIDA E DECISA. LA FINITURA SILK LUX GARANTISCE UNA RIFLESSIONE MORBIDA DELLA LUCE, IDEALE PER AMBIENTI RESIDENZIALI CHE CERCANO UN EQUILIBRIO TRA CLASSICISMO E MODERNITÀ. OGNI LASTRA È UN PEZZO UNICO CERTIFICATO MZ POSE.
+        </div>
+    </div>
+</main>
+
+<script>
+    function calculateTotal() {
+        const price = parseFloat(document.getElementById('unit-price').innerText);
+        const qty = parseFloat(document.getElementById('quantity').value) || 0;
+        const total = (price * qty).toFixed(2);
+        document.getElementById('total-price').innerText = total;
+    }
+</script>
+
+<footer style="padding: 60px 5%; text-align: center; font-size: 9px; color: #aaa; border-top: 1px solid #f2f2f2;">
+    MZ POSE — MATTEO ZANARDI | ARTIGIANALITÀ E RIGORE | 2026
+</footer>
+
+</body>
+</html>

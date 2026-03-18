@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SERVIZI | MZ POSE</title>
+    <style>
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            background-color: #ffffff;
+            color: #000000;
+            margin: 0;
+            line-height: 1.6;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        /* HEADER A 3 COLONNE UNIFORMATO */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            position: fixed;
+            width: 90%; 
+            top: 0;
+            left: 0;
+            right: 0;
+            margin: 0 auto;
+            z-index: 1000;
+            background: rgba(255,255,255,0.98);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .logo-container img { height: 35px; width: auto; display: block; }
+        nav ul { list-style: none; display: flex; gap: 30px; margin: 0; padding: 0; align-items: center; }
+        nav a { text-decoration: none; color: #000; font-size: 11px; font-weight: 700; transition: opacity 0.3s; }
+        nav a:hover { opacity: 0.5; }
+
+        /* Dropdown */
+        .dropdown { position: relative; }
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: #fff;
+            border: 1px solid #eee;
+            padding: 15px;
+            min-width: 220px;
+            list-style: none;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        .dropdown:hover .dropdown-menu { display: block; }
+        .dropdown-menu a { font-weight: 400; color: #666; text-transform: none; font-size: 10px; display: block; padding: 5px 0; }
+
+        .header-icons { display: flex; align-items: center; border-left: 1px solid #eee; padding-left: 25px; }
+        .cart-link { text-decoration: none; color: #000; font-size: 11px; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+
+        /* LAYOUT SERVIZI */
+        .services-container {
+            margin-top: 120px;
+            padding: 80px 5% 100px;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .service-card {
+            position: relative;
+            height: 600px;
+            overflow: hidden;
+            text-decoration: none;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 40px;
+            background-color: #000;
+        }
+
+        .service-card img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.6;
+            filter: grayscale(100%);
+            transition: 0.8s ease;
+            z-index: 1;
+        }
+
+        .service-card:hover img {
+            opacity: 0.4;
+            transform: scale(1.05);
+            filter: grayscale(0%);
+        }
+
+        .service-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .service-card h2 {
+            font-size: 24px;
+            font-weight: 200;
+            letter-spacing: 5px;
+            margin-bottom: 15px;
+        }
+
+        .service-card p {
+            font-size: 10px;
+            letter-spacing: 2px;
+            line-height: 2;
+            max-width: 300px;
+            text-transform: none;
+            margin-bottom: 30px;
+        }
+
+        .btn-link {
+            font-size: 11px;
+            font-weight: 700;
+            border-bottom: 1px solid #fff;
+            padding-bottom: 5px;
+            width: fit-content;
+        }
+
+        footer { padding: 40px 5%; text-align: center; font-size: 9px; color: #aaa; border-top: 1px solid #f2f2f2; }
+
+        @media (max-width: 850px) {
+            .services-container { grid-template-columns: 1fr; }
+            .service-card { height: 450px; }
+            nav { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <a href="index.html" class="logo-container">
+        <img src="../img/marchio nero-sfondo bianco.jpeg" alt="MZ POSE">
+    </a>
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="catalogo.html">Collezioni</a></li>
+            <li><a href="shop.html">Shop Online</a></li>
+            <li class="dropdown">
+                <a href="servizi.html" style="text-decoration: underline;">Servizi ▾</a>
+                <ul class="dropdown-menu">
+                    <li><a href="richiedisopralluogo.html">Richiedi Sopralluogo</a></li>
+                    <li><a href="richiedipreventivo.html">Pianifica Preventivo</a></li>
+                </ul>
+            </li>
+            <li><a href="storia.html">Identità</a></li>
+        </ul>
+    </nav>
+    <div class="header-icons">
+        <a href="carrello.html" class="cart-link"><span>🛒</span> CARRELLO (0)</a>
+    </div>
+</header>
+
+<main class="services-container">
+    <a href="richiedipreventivo.html" class="service-card">
+        <img src="https://images.unsplash.com/photo-1503596476-1c12a8ba09a9?auto=format&fit=crop&w=1200" alt="Pianifica Preventivo">
+        <div class="service-content">
+            <h2>PIANIFICA IL<br>PREVENTIVO</h2>
+            <p>Inviaci i dettagli del tuo progetto e le planimetrie per ricevere una valutazione economica sartoriale basata sui tuoi materiali.</p>
+            <div class="btn-link">RICHIEDI ORA →</div>
+        </div>
+    </a>
+
+    <a href="richiedisopralluogo.html" class="service-card">
+        <img src="https://images.unsplash.com/photo-1513161455079-7dc1de15ef3e?auto=format&fit=crop&w=1200" alt="Richiedi Sopralluogo">
+        <div class="service-content">
+            <h2>SOPRALLUOGO<br>TECNICO</h2>
+            <p>Fissa un appuntamento in cantiere con Matteo Zanardi per l'analisi dei fondi, delle quote e della planarità delle superfici.</p>
+            <div class="btn-link">FISSA GIORNO →</div>
+        </div>
+    </a>
+</main>
+
+<footer>
+    MZ POSE — MATTEO ZANARDI | SARTORIA TECNICA | 2026
+</footer>
+
+</body>
+</html>

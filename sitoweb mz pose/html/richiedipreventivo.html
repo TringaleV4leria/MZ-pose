@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PIANIFICA PREVENTIVO | MZ POSE</title>
+    <style>
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            background-color: #ffffff;
+            color: #000000;
+            margin: 0;
+            line-height: 1.6;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        /* HEADER A 3 COLONNE UNIFORMATO */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            position: fixed;
+            width: 90%; 
+            top: 0;
+            left: 0;
+            right: 0;
+            margin: 0 auto;
+            z-index: 1000;
+            background: rgba(255,255,255,0.98);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .logo-container img { height: 35px; width: auto; display: block; }
+        nav ul { list-style: none; display: flex; gap: 30px; margin: 0; padding: 0; align-items: center; }
+        nav a { text-decoration: none; color: #000; font-size: 11px; font-weight: 700; transition: opacity 0.3s; }
+        nav a:hover { opacity: 0.5; }
+
+        /* Dropdown */
+        .dropdown { position: relative; }
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: #fff;
+            border: 1px solid #eee;
+            padding: 15px;
+            min-width: 220px;
+            list-style: none;
+            text-align: left;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        .dropdown:hover .dropdown-menu { display: block; }
+        .dropdown-menu a { font-weight: 400; color: #666; text-transform: none; font-size: 10px; display: block; padding: 5px 0; }
+
+        .header-icons { display: flex; align-items: center; border-left: 1px solid #eee; padding-left: 25px; }
+        .cart-link { text-decoration: none; color: #000; font-size: 11px; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+
+        /* LAYOUT PREVENTIVO */
+        .preventivo-container {
+            margin-top: 120px;
+            padding: 60px 5% 100px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .section-title { text-align: center; margin-bottom: 60px; }
+        .section-title h1 { font-size: 24px; font-weight: 200; letter-spacing: 8px; margin-bottom: 15px; }
+        .section-title p { font-size: 10px; color: #888; letter-spacing: 2px; text-transform: none; }
+
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+        .full-width { grid-column: span 2; }
+
+        .form-group { display: flex; flex-direction: column; }
+        label { font-size: 9px; color: #888; margin-bottom: 10px; font-weight: bold; }
+        
+        input, select, textarea {
+            border: none;
+            border-bottom: 1px solid #e0e0e0;
+            padding: 12px 0;
+            font-size: 13px;
+            outline: none;
+            text-transform: uppercase;
+            font-family: inherit;
+            background: transparent;
+        }
+        input:focus, textarea:focus { border-bottom-color: #000; }
+
+        /* File Upload Styling */
+        .file-label {
+            border: 1px dashed #ccc;
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            font-size: 10px;
+            color: #666;
+            transition: 0.3s;
+        }
+        .file-label:hover { border-color: #000; color: #000; }
+
+        .btn-submit {
+            grid-column: span 2;
+            margin-top: 50px;
+            padding: 22px;
+            background: #000;
+            color: #fff;
+            border: none;
+            cursor: pointer;
+            font-size: 11px;
+            letter-spacing: 3px;
+            transition: 0.3s;
+        }
+        .btn-submit:hover { background: #333; }
+
+        footer { padding: 40px 5%; text-align: center; font-size: 9px; color: #aaa; border-top: 1px solid #f2f2f2; }
+
+        @media (max-width: 768px) {
+            .form-grid { grid-template-columns: 1fr; }
+            .full-width { grid-column: span 1; }
+            header { padding: 10px 5%; }
+            nav { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <a href="index.html" class="logo-container">
+        <img src="../img/marchio nero-sfondo bianco.jpeg" alt="MZ POSE">
+    </a>
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="catalogo.html">Collezioni</a></li>
+            <li><a href="shop.html">Shop Online</a></li>
+            <li class="dropdown">
+                <a href="servizi.html">Servizi ▾</a>
+                <ul class="dropdown-menu">
+                    <li><a href="richiedisopralluogo.html">Richiedi Sopralluogo</a></li>
+                    <li><a href="richiedipreventivo.html" style="font-weight: bold; color: #000;">Pianifica Preventivo</a></li>
+                </ul>
+            </li>
+            <li><a href="storia.html">Identità</a></li>
+        </ul>
+    </nav>
+    <div class="header-icons">
+        <a href="carrello.html" class="cart-link"><span>🛒</span> CARRELLO (0)</a>
+    </div>
+</header>
+
+<main class="preventivo-container">
+    <div class="section-title">
+        <h1>PIANIFICA IL PREVENTIVO</h1>
+        <p>Inviaci le planimetrie e i dettagli del progetto per una quotazione sartoriale.</p>
+    </div>
+
+    <form action="confermaappuntamento.html" class="form-grid">
+        <div class="form-group">
+            <label>NOME COMPLETO</label>
+            <input type="text" required>
+        </div>
+        <div class="form-group">
+            <label>EMAIL DI CONTATTO</label>
+            <input type="email" required>
+        </div>
+        <div class="form-group">
+            <label>TIPOLOGIA PROGETTO</label>
+            <select required>
+                <option value="residenziale">RESIDENZIALE DI LUSSO</option>
+                <option value="commerciale">COMMERCIALE / RETAIL</option>
+                <option value="nautico">YACHT / NAUTICA</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>METRI QUADRI APPROSSIMATIVI</label>
+            <input type="number" placeholder="ES. 150" required>
+        </div>
+        
+        <div class="form-group full-width">
+            <label>CARICA PLANIMETRIA O PROGETTO (PDF/JPG)</label>
+            <label class="file-label">
+                TRASCINA QUI I FILE O CLICCA PER SELEZIONARE
+                <input type="file" style="display: none;">
+            </label>
+        </div>
+
+        <div class="form-group full-width">
+            <label>NOTE SUI MATERIALI (ES. MARMO, GRES, GRANDI LASTRE)</label>
+            <textarea rows="4" placeholder="DESCRIVI LE TUE PREFERENZE..."></textarea>
+        </div>
+
+        <button type="submit" class="btn-submit">RICHIEDI QUOTAZIONE TECNICA</button>
+    </form>
+</main>
+
+<footer>
+    MZ POSE — MATTEO ZANARDI | SARTORIA TECNICA | 2026
+</footer>
+
+</body>
+</html>

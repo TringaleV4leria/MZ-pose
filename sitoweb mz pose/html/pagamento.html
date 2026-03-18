@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PAGAMENTO SICURO | MZ POSE</title>
+    <style>
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            background-color: #ffffff;
+            color: #000000;
+            margin: 0;
+            line-height: 1.6;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        /* HEADER ORIZZONTALE A 3 COLONNE UNIFORMATO */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            position: fixed;
+            width: 90%; 
+            top: 0;
+            left: 0;
+            right: 0;
+            margin: 0 auto;
+            z-index: 1000;
+            background: rgba(255,255,255,0.98);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .logo-container img { height: 35px; width: auto; display: block; }
+        nav ul { list-style: none; display: flex; gap: 30px; margin: 0; padding: 0; align-items: center; }
+        nav a { text-decoration: none; color: #000; font-size: 11px; font-weight: 700; transition: opacity 0.3s; }
+        nav a:hover { opacity: 0.5; }
+
+        /* Dropdown Servizi */
+        .dropdown { position: relative; }
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: #fff;
+            border: 1px solid #eee;
+            padding: 15px;
+            min-width: 220px;
+            list-style: none;
+            text-align: left;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        .dropdown:hover .dropdown-menu { display: block; }
+        .dropdown-menu a { font-weight: 400; color: #666; text-transform: none; font-size: 10px; display: block; padding: 5px 0; }
+
+        .header-icons { display: flex; align-items: center; border-left: 1px solid #eee; padding-left: 25px; }
+        .cart-link { text-decoration: none; color: #000; font-size: 11px; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+
+        /* CHECKOUT LAYOUT */
+        .checkout-container {
+            margin-top: 120px;
+            padding: 60px 5% 100px;
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 100px;
+            max-width: 1400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        h2 { font-size: 14px; letter-spacing: 3px; margin-bottom: 40px; border-bottom: 1px solid #000; padding-bottom: 10px; }
+
+        .form-section { margin-bottom: 60px; }
+        .grid-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .full-width { grid-column: span 2; }
+
+        .form-group { display: flex; flex-direction: column; margin-bottom: 25px; }
+        label { font-size: 9px; color: #888; margin-bottom: 8px; font-weight: bold; }
+        input {
+            border: none;
+            border-bottom: 1px solid #e0e0e0;
+            padding: 12px 0;
+            font-size: 13px;
+            outline: none;
+            text-transform: uppercase;
+            font-family: inherit;
+            background: transparent;
+        }
+        input:focus { border-bottom-color: #000; }
+
+        /* RECAP LATERALE */
+        .order-summary {
+            background: #f9f9f9;
+            padding: 40px;
+            height: fit-content;
+            position: sticky;
+            top: 150px;
+        }
+        .summary-item { display: flex; justify-content: space-between; font-size: 11px; margin-bottom: 15px; }
+        .total-row { border-top: 1px solid #ddd; margin-top: 20px; padding-top: 20px; font-weight: bold; font-size: 14px; }
+
+        .btn-pay {
+            width: 100%;
+            padding: 20px;
+            background: #000;
+            color: #fff;
+            border: none;
+            cursor: pointer;
+            font-size: 11px;
+            letter-spacing: 3px;
+            margin-top: 30px;
+            transition: 0.3s;
+        }
+        .btn-pay:hover { background: #333; }
+
+        .payment-methods { display: flex; gap: 15px; margin-top: 20px; opacity: 0.5; font-size: 20px; }
+
+        footer { padding: 40px 5%; text-align: center; font-size: 9px; color: #aaa; border-top: 1px solid #f2f2f2; }
+
+        @media (max-width: 1000px) {
+            .checkout-container { grid-template-columns: 1fr; gap: 50px; }
+            .order-summary { position: static; }
+            header { padding: 10px 5%; }
+            nav { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <a href="index.html" class="logo-container">
+        <img src="../img/marchio nero-sfondo bianco.jpeg" alt="MZ POSE">
+    </a>
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="catalogo.html">Collezioni</a></li>
+            <li><a href="shop.html">Shop Online</a></li>
+            <li class="dropdown">
+                <a href="servizi.html">Servizi ▾</a>
+                <ul class="dropdown-menu">
+                    <li><a href="richiedisopralluogo.html">Richiedi Sopralluogo</a></li>
+                    <li><a href="richiedipreventivo.html">Pianifica Preventivo</a></li>
+                </ul>
+            </li>
+            <li><a href="storia.html">Identità</a></li>
+        </ul>
+    </nav>
+    <div class="header-icons">
+        <a href="carrello.html" class="cart-link"><span>🛒</span> CARRELLO (1)</a>
+    </div>
+</header>
+
+<main class="checkout-container">
+    <div class="checkout-forms">
+        <div class="form-section">
+            <h2>INDIRIZZO DI SPEDIZIONE</h2>
+            <div class="grid-inputs">
+                <div class="form-group"><label>NOME</label><input type="text" required></div>
+                <div class="form-group"><label>COGNOME</label><input type="text" required></div>
+                <div class="form-group full-width"><label>INDIRIZZO</label><input type="text" required></div>
+                <div class="form-group"><label>CITTÀ</label><input type="text" required></div>
+                <div class="form-group"><label>CAP</label><input type="text" required></div>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <h2>METODO DI PAGAMENTO</h2>
+            <div class="grid-inputs">
+                <div class="form-group full-width"><label>TITOLARE CARTA</label><input type="text" required></div>
+                <div class="form-group full-width"><label>NUMERO CARTA</label><input type="text" placeholder="**** **** **** ****" required></div>
+                <div class="form-group"><label>SCADENZA</label><input type="text" placeholder="MM/AA" required></div>
+                <div class="form-group"><label>CVV</label><input type="password" placeholder="***" required></div>
+            </div>
+            <div class="payment-methods">
+                <span>💳</span> <span>🅿️</span> <span>🏦</span>
+            </div>
+        </div>
+    </div>
+
+    <aside class="order-summary">
+        <h2>RIEPILOGO ORDINE</h2>
+        <div class="summary-item">
+            <span>STATUARIO SUPREMO (10 MQ)</span>
+            <span>€ 1.450,00</span>
+        </div>
+        <div class="summary-item">
+            <span>SPEDIZIONE ASSICURATA</span>
+            <span>GRATUITA</span>
+        </div>
+        <div class="summary-row total-row">
+            <span>TOTALE</span>
+            <span>€ 1.450,00</span>
+        </div>
+        
+        <form action="confermapagamento.html">
+            <button type="submit" class="btn-pay">CONFERMA E PAGA</button>
+        </form>
+        
+        <p style="font-size: 8px; color: #aaa; margin-top: 20px; text-transform: none; text-align: center; letter-spacing: 0.5px;">
+            I tuoi dati sono protetti da crittografia SSL a 256 bit. MZ Pose non memorizza i dati della tua carta.
+        </p>
+    </aside>
+</main>
+
+<footer>
+    MZ POSE — MATTEO ZANARDI | ARTIGIANALITÀ E SICUREZZA | 2026
+</footer>
+
+</body>
+</html>
